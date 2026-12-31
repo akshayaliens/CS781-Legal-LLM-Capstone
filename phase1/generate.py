@@ -154,7 +154,7 @@ def main():
         generated_ids = generate_one(model, config, prompt_ids, args, device)
         continuation = tokenizer.decode(generated_ids)
 
-        # Keeping exactly the requested number of words, as the rules
+        # Keeping at most the requested number of words, as the rules
         # state the text field must contain only the continuation
         words = continuation.split()[:args.words]
         predictions[example_id] = {"text": " ".join(words)}

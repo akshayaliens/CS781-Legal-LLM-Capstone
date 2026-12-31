@@ -4,6 +4,17 @@ Small legal language models trained from scratch on Indian legal text, and then 
 
 All work was done on the free tier of Google Colab with one NVIDIA T4 GPU. Only the official course dataset ([Exploration-Lab/CS-781-Capstone](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone) on Hugging Face) was used, and no pretrained model was used anywhere. Every model in Phases 2-7 starts from a Phase-1 checkpoint.
 
+## Summary
+
+- Built and trained 4 language models from random weights, 105M-194M parameters each: a GPT-style decoder, an encoder-decoder, a mixture-of-experts model and a model that mixes convolution and attention layers.
+- Fine-tuned them for 6 legal tasks: named entity recognition, rhetorical role prediction, judgment prediction, statute identification, summarization and prior case retrieval.
+- Implemented LoRA, LoRMA, BitFit, adapters, partial fine-tuning and knowledge distillation from scratch in PyTorch. IA3 and AdaLoRA were taken from the Hugging Face `peft` library.
+- Made 36 submissions in total on the course Codabench leaderboard, all trained on a free Colab T4 GPU.
+
+**Skills:** training language models from scratch, BPE tokenizer training, Transformer models (decoder-only, encoder-decoder, mixture of experts), parameter-efficient fine-tuning (LoRA, LoRMA, adapters), knowledge distillation, named entity recognition, text classification, summarization, retrieval with contrastive learning, training on limited GPU (mixed precision, gradient accumulation).
+
+**Tools:** Python, PyTorch, Hugging Face `tokenizers`, `peft` and `huggingface_hub`, scikit-learn, NumPy, Google Colab, Git.
+
 ## Results
 
 Best test score in each phase on the course Codabench leaderboard:
@@ -107,7 +118,7 @@ In moe, a small layer called the router decides which 2 of the 8 experts handle 
 
 **Training.** Next-token prediction with AdamW (betas 0.9 and 0.95, weight decay 0.1), learning rate 6e-4 with 150 warmup steps and cosine decay to 10%, gradient clipping 1.0 and mixed precision. The decoder was trained on about 70M tokens over 542 steps (about 8 hours across several Colab sessions, final loss 2.97). The other three were trained for 170 steps each, about 22M tokens and 1-1.5 hours per model, with 512-token blocks. The decoder was trained much longer than the other three because of limited Colab time, so its lower loss is partly due to the extra training. The best checkpoint is saved by validation loss, and a stopped run continues from its last checkpoint when the same command is run again.
 
-**Text generation.** One token at a time, with the end-of-text and padding tokens blocked so the text does not stop early, a repetition penalty of 1.15, and the output cut to exactly 128 words. Two decoding modes: greedy, and nucleus sampling (temperature 0.8, top-p 0.9).
+**Text generation.** One token at a time, with the end-of-text and padding tokens blocked so the text does not stop early, a repetition penalty of 1.15, and the output cut to at most 128 words. Two decoding modes: greedy, and nucleus sampling (temperature 0.8, top-p 0.9).
 
 **Submissions.**
 
